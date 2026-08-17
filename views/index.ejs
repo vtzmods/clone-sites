@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>clone-sites — clone qualquer página em segundos</title>
+  <meta name="description" content="Cole a URL, acompanhe o mini-terminal ao vivo e baixe o site clonado em .zip." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="bracket">&gt;_</span>
+        <h1>clone-sites</h1>
+        <span class="ver">v3.0</span>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <main class="panel">
+      <div class="panel__bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="status">
+          <span class="status__dot" id="statusDot"></span>
+          <span id="statusText">standby</span>
+        </div>
+      </div>
+
+      <section class="prompt-zone">
+        <label for="urlInput">URL da página a clonar</label>
+        <form id="cloneForm" autocomplete="off">
+          <div class="prompt-line">
+            <span class="chevron">&gt;</span>
+            <input
+              type="text"
+              id="urlInput"
+              name="url"
+              placeholder="https://exemplo.com/pagina"
+              inputmode="url"
+              required
+            />
+            <button type="submit" class="btn-run" id="runBtn">Iniciar ▸</button>
+          </div>
+        </form>
+        <p class="hint" id="hint">Baixa HTML, CSS, JS, imagens e fontes de uma única página e empacota tudo em .zip pra abrir offline.</p>
+      </section>
+
+      <section class="body-grid">
+        <div class="pane pane--terminal">
+          <div class="pane__head">
+            <span>terminal</span>
+            <span id="terminalMeta" class="dim"></span>
+          </div>
+          <div class="terminal" id="terminal">
+            <div class="cursor-row">
+              <span class="blink"></span>
+              <span>aguardando URL...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane pane--manifest">
+          <div class="pane__head">
+            <span>manifesto de arquivos</span>
+            <span id="manifestCount" class="dim">0</span>
+          </div>
+          <div class="manifest" id="manifest">
+            <div class="empty">os arquivos baixados aparecem aqui em tempo real.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressLabel">0 / 0 arquivos</span>
+            <span><span class="ok" id="progressOk">0 ok</span> · <span class="fail" id="progressFail">0 falhas</span></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <a href="#" class="btn-download" id="downloadBtn" download>⬇ baixar .zip</a>
+      </footer>
+    </main>
+
+    <p class="footnote">
+      funciona só na página informada — não rastreia links pra outras páginas.
+      use com sites que você tem autorização de copiar.
+    </p>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
